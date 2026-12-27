@@ -50,7 +50,7 @@ function createWorkspaceFetchMock(overrides?: {
         status: 'ok',
         service: 'ai-logistics-coordinator',
         app_name: 'AI Logistics Coordinator',
-        version: '0.1.0',
+        version: '1.1.0',
         environment: 'test',
         llm_provider: 'mock',
         database: 'ok',

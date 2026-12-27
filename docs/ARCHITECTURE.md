@@ -20,6 +20,7 @@ Open-source, self-hosted AI logistics coordination platform for freight tracking
 
 | Prefix | Capabilities |
 | :--- | :--- |
+| `/metrics` (root) | Rate-limit-exempt Prometheus exposition metrics (HTTP counters, audit-chain health, worker metrics, operational gauges) |
 | `/health`, `/health/live`, `/health/ready` | Service liveness, DB readiness (`SELECT 1`), and runtime feature flags |
 | `/auth/register`, `/auth/login`, `/auth/me` | User registration, HS256 JWT issuance, and caller principal inspection |
 | `/dashboard/summary` | Cross-module live KPIs and recent audit activity |
