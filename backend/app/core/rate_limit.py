@@ -11,6 +11,7 @@ _HEALTH_EXEMPT_SUFFIXES = (
     "/health/live",
     "/health/ready",
 )
+_EXEMPT_EXACT_PATHS = ("/metrics",)
 
 
 class RateLimitMiddleware:
@@ -38,7 +39,9 @@ class RateLimitMiddleware:
             return
 
         path = str(scope.get("path") or "")
-        if any(path.endswith(suffix) for suffix in _HEALTH_EXEMPT_SUFFIXES):
+        if path in _EXEMPT_EXACT_PATHS or any(
+            path.endswith(suffix) for suffix in _HEALTH_EXEMPT_SUFFIXES
+        ):
             await self.app(scope, receive, send)
             return
 

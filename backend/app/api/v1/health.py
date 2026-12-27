@@ -3,6 +3,7 @@ from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app import __version__
 from app.core.config import Settings, get_runtime_settings
 from app.db.session import ensure_db_initialized
 
@@ -30,7 +31,7 @@ async def health_check(settings: Settings = Depends(get_runtime_settings)) -> He
         status="ok",
         service=settings.app_slug,
         app_name=settings.app_name,
-        version="0.1.0",
+        version=__version__,
         environment=settings.app_env,
         llm_provider=settings.llm_default_provider,
         database="ok",
@@ -61,7 +62,7 @@ async def readiness_check(
         status="ok",
         service=settings.app_slug,
         app_name=settings.app_name,
-        version="0.1.0",
+        version=__version__,
         environment=settings.app_env,
         llm_provider=settings.llm_default_provider,
         database="ok",
